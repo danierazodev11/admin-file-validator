@@ -1,27 +1,47 @@
-# Admin File Validator
+# Admin File Validator – RIPS Processor 🏥
 
-Sistema web para la validación y gestión de archivos administrativos, orientado a reducir errores,
-optimizar procesos y apoyar la toma de decisiones en entornos administrativos y del sector salud.
+API web desarrollada para la **validación, corrección y auditoría de archivos RIPS en formato JSON**, orientada a entornos hospitalarios y entidades del sector salud.
 
-## 🧩 Problema
-En muchos procesos administrativos, la validación de archivos (Excel, CSV, JSON) se realiza de forma
-manual, lo que genera errores frecuentes, reprocesos y pérdida de tiempo.
+El sistema permite procesar RIPS de capitación, detectar inconsistencias, aplicar correcciones automáticas y almacenar trazabilidad completa en base de datos.
 
-## 💡 Solución
-Esta aplicación permite cargar archivos administrativos y ejecutar validaciones automáticas sobre
-estructura, campos obligatorios y consistencia de datos, generando reportes claros de errores y
-advertencias.
+---
 
-## 🛠️ Tecnologías
-- Backend: Python (FastAPI)
-- Frontend: React
-- Manejo de archivos: Excel, CSV, JSON
-- APIs REST
+## 🚀 Funcionalidades principales
 
-## 🚧 Estado del proyecto
-En desarrollo (MVP)
+- ✅ Validación estructural de RIPS JSON
+- 📅 Corrección automática de fechas por período (año / mes)
+- 🧾 Validación de usuarios PyM
+- 🧠 Validación básica de diagnósticos
+- 📊 Cálculo de estadísticas (usuarios y servicios)
+- 💾 Persistencia de auditoría en base de datos (MariaDB / MySQL)
+- 📑 Documentación automática con Swagger (FastAPI)
 
-## 📌 Próximos pasos
-- Implementar backend de validación de archivos
-- Crear interfaz web en React
-- Generar reportes descargables
+---
+
+## 🛠️ Tecnologías utilizadas
+
+### Backend
+- **Python 3.11**
+- **FastAPI**
+- **SQLAlchemy**
+- **Uvicorn**
+- **MariaDB / MySQL**
+- **Pydantic**
+
+### Base de datos
+- MariaDB 10.4 (XAMPP)
+- phpMyAdmin
+
+---
+
+## 📦 Estructura del proyecto
+backend/
+└── app/
+├── main.py # API y endpoints
+├── database.py # Conexión a BD
+├── models.py # Modelos SQLAlchemy
+├── services/
+│ └── rips_fixer.py # Lógica de negocio RIPS
+└── init.py
+
+
